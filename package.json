@@ -1,0 +1,22 @@
+{
+  "name": "tailwind-aurum-ui",
+  "version": "0.1.0",
+  "description": "Tailwind CSS v4 theme, utilities, and components for Aurum UI (jewel tones, buttons).",
+  "type": "module",
+  "exports": {
+    ".": "./aurum-ui.css",
+    "./aurum-ui.css": "./aurum-ui.css"
+  },
+  "files": [
+    "aurum-ui.css"
+  ],
+  "peerDependencies": {
+    "tailwindcss": "^4.2.0"
+  },
+  "keywords": [
+    "tailwindcss",
+    "tailwind-css",
+    "tailwind-v4",
+    "css"
+  ]
+}

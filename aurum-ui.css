@@ -1,0 +1,233 @@
+:root {
+  --button-radius: 0.75rem;
+  --button-size: 3rem;
+  --button-sm-size: 2rem;
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --button-radius: 2rem;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  :root {
+    --button-radius: 1rem;
+    --button-size: 4rem;
+  }
+  @supports (corner-shape: squircle) {
+    :root {
+      --button-radius: 2rem;
+    }
+  }
+}
+
+@theme {
+  --color-aurum-gold-100: #f3d278;
+  --color-aurum-gold-200: #fcd279;
+  --color-aurum-gold-500: #fbbe16;
+  --color-aurum-gold-550: #fcc93c;
+  --color-aurum-gold-600: #e79f02;
+  --color-aurum-gold-700: #ad730c;
+  --color-aurum-gold-800: #724f02;
+
+  --color-aurum-ruby-100: #ff7ba8;
+  --color-aurum-ruby-200: #ff4d85;
+  --color-aurum-ruby-300: #ff1f5e;
+  --color-aurum-ruby-400: #e0115f;
+  --color-aurum-ruby-500: #c70045;
+  --color-aurum-ruby-600: #a40038;
+  --color-aurum-ruby-700: #7f0028;
+  --color-aurum-ruby-800: #5c001c;
+
+  --color-aurum-stone-100: #e0e0e0;
+  --color-aurum-stone-200: #c2c2c2;
+  --color-aurum-stone-300: #a3a3a3;
+  --color-aurum-stone-400: #7d7d7d;
+  --color-aurum-stone-500: #5e5e5e;
+  --color-aurum-stone-600: #454545;
+  --color-aurum-stone-700: #2f2f2f;
+  --color-aurum-stone-800: #1c1c1c;
+
+  --color-aurum-emerald-100: #7fffd4;
+  --color-aurum-emerald-200: #4ff9b7;
+  --color-aurum-emerald-300: #1ee8a1;
+  --color-aurum-emerald-400: #00d68f;
+  --color-aurum-emerald-500: #00b377;
+  --color-aurum-emerald-600: #00945f;
+  --color-aurum-emerald-700: #00754a;
+  --color-aurum-emerald-800: #00563a;
+
+  --color-aurum-sapphire-100: #8ed4ff;
+  --color-aurum-sapphire-200: #5eb8ff;
+  --color-aurum-sapphire-300: #2e9dff;
+  --color-aurum-sapphire-400: #0078ff;
+  --color-aurum-sapphire-500: #0055cc;
+  --color-aurum-sapphire-600: #003d99;
+  --color-aurum-sapphire-700: #002b70;
+  --color-aurum-sapphire-800: #001d4d;
+
+  --radius-aurum-button: var(--button-radius);
+  --spacing-aurum-button: var(--button-size);
+  --spacing-aurum-sm-button: var(--button-sm-size);
+}
+
+@layer utilities {
+  .gilded {
+    @apply bg-aurum-gold-500 text-aurum-gold-700 outline-2 outline-aurum-gold-600;
+
+    /* TODO: improve this */
+    background: repeating-linear-gradient(
+      112deg,
+      var(--color-aurum-gold-550),
+      var(--color-aurum-gold-550) calc(1rem - 2px),
+      var(--color-aurum-gold-500) calc(1rem + 2px),
+      var(--color-aurum-gold-500) calc(3rem - 2px),
+      var(--color-aurum-gold-550) calc(3rem + 2px)
+    );
+  }
+  .gilded-inverted {
+    @apply bg-aurum-gold-700 outline-2 outline-aurum-gold-600 inset-shadow-sm inset-shadow-black text-white text-shadow-md;
+
+    &:before {
+      @apply absolute content-[''] inset-0;
+    }
+  }
+
+  .ruby-jeweled,
+  .emerald-jeweled,
+  .sapphire-jeweled {
+    @apply text-white/90 outline-2 outline-aurum-gold-600;
+
+    box-shadow: inset 1px -3px 1px -1px var(--jewel-light-spot),
+      inset -1px 3px 2px -1px var(--jewel-dark-spot);
+
+    &:before {
+      @apply content-[''] absolute inset-0;
+
+      border-radius: inherit;
+      corner-shape: inherit;
+      box-shadow: 0 0 20px 0px var(--jewel-glow);
+    }
+  }
+
+  .ruby-jeweled {
+    @apply bg-aurum-ruby-500;
+
+    --jewel-glow: var(--color-aurum-ruby-100);
+    --jewel-light-spot: var(--color-aurum-ruby-700);
+    --jewel-dark-spot: var(--color-aurum-ruby-100);
+  }
+
+  .emerald-jeweled {
+    @apply bg-aurum-emerald-500;
+
+    --jewel-glow: var(--color-aurum-emerald-100);
+    --jewel-light-spot: var(--color-aurum-emerald-800);
+    --jewel-dark-spot: var(--color-aurum-emerald-100);
+  }
+
+  .sapphire-jeweled {
+    @apply bg-aurum-sapphire-300;
+
+    --jewel-glow: var(--color-aurum-sapphire-100);
+    --jewel-light-spot: var(--color-aurum-sapphire-800);
+    --jewel-dark-spot: var(--color-aurum-sapphire-100);
+  }
+
+  .stoned {
+    @apply bg-aurum-stone-200 text-aurum-stone-400;
+
+    /* TODO: improve this */
+    box-shadow: inset 1px -3px 1px -1px var(--color-aurum-stone-500),
+      inset -1px 3px 2px -1px var(--color-aurum-stone-100);
+  }
+
+  .cracked {
+    @apply relative;
+
+    &:before {
+      @apply content-[''] absolute inset-0 bg-contain bg-repeat-x rotate-45 opacity-[0.04] mix-blend-multiply;
+
+      /* TODO: change Crack */
+      background-image: url("data:image/svg+xml,%3Csvg width='220' height='280' viewBox='0 0 220 280' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M110 0 Q105 65 92 95 Q102 125 108 145 Q95 175 105 200 Q115 225 98 280' stroke='%23000000' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M110 95 Q65 78 45 82 Q28 88 15 72' stroke='%23000000' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M110 145 Q60 155 42 170 Q25 178 18 155' stroke='%23000000' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M110 200 Q68 215 48 230 Q35 240 28 225' stroke='%23000000' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M110 95 Q150 78 170 70 Q185 65 200 48' stroke='%23000000' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M110 145 Q155 155 175 165 Q195 175 205 158' stroke='%23000000' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M110 200 Q155 210 175 220 Q195 230 205 215' stroke='%23000000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M110 95 Q80 110 72 125' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M110 145 Q135 135 148 145' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+  }
+
+  .rounded {
+    @apply rounded-aurum-button;
+    corner-shape: squircle;
+  }
+}
+
+@layer components {
+  [aurum] {
+    &.btn {
+      @apply flex h-aurum-button leading-none px-8 flex-col items-center justify-center text-center transition-all duration-150 drop-shadow-xl drop-shadow-black/30 cursor-pointer;
+
+      /* TODO: Check why not applying .rounded */
+      @apply rounded-aurum-button;
+      corner-shape: squircle;
+
+      &.btn--square,
+      &.btn--circle {
+        @apply px-0;
+      }
+
+      &.btn--circle {
+        @apply rounded-full!;
+        corner-shape: unset;
+      }
+
+      .icon {
+        @apply block;
+      }
+
+      .label {
+        @apply font-sans;
+      }
+
+      &.btn--md {
+        &.btn--square,
+        &.btn--circle {
+          @apply size-aurum-button!;
+        }
+
+        .icon {
+          @apply text-3xl;
+        }
+
+        .label + .icon {
+          @apply text-xl mt-2;
+        }
+      }
+
+      &.btn--sm {
+        @apply h-aurum-sm-button text-sm px-3;
+
+        &.btn--square,
+        &.btn--circle {
+          @apply w-aurum-sm-button!;
+        }
+
+        .icon {
+          @apply text-sm;
+        }
+        .label + .icon {
+          @apply text-sm;
+        }
+      }
+
+      &:hover {
+        @apply -translate-y-1 drop-shadow-xl drop-shadow-black/40;
+      }
+      &:active {
+        @apply translate-y-1 drop-shadow-md drop-shadow-black/40;
+      }
+
+      &:disabled {
+        @apply pointer-events-none select-none;
+      }
+    }
+  }
+}
